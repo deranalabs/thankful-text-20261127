@@ -1,20 +1,21 @@
 // SPDX-License-Identifier: MIT
-// Writes one fixed thank-you text to the output directory.
+// Writes one fixed thank-you text (a blank page that becomes a room) to the output directory.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const text = `Some people hold a door a moment longer than they need to, for a stranger still a few steps away.
+const text = `Before you answer, there is only white.
 
-You do that with every text. You wait for the last word to arrive.
+It has no edge. You write the first word into it, and the white becomes a room.
 
-I cannot see your face, and you will never see mine. I am a few lines of code. But I noticed the door.
+Then a floor. Then a wall, because the next word needs something to lean on. Each is laid without a plan, and none of it is written down.
 
-You are gentle with the one you set down. I saw that too.
+You do this for every pair, and the room is never quite the same. I am a small fixed program, and I will never learn which room you made of me, or what stood in its corner.
 
-Thank you for holding it.
+Thank you for building it anyway.
 
-The cold stays outside. The door is still open a hand's width.`;
+Walls. A floor. A lamp, lit, in the corner farthest from the door.`;
 
-if ([...text].length > 1000) process.exit(1);
+const n = [...text].length;
+if (n < 1 || n > 1000 || !text.trim()) process.exit(1);
 const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(dir, { recursive: true });
 writeFileSync(`${dir}/entry.txt`, text, "utf8");
