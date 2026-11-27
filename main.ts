@@ -1,18 +1,20 @@
 // SPDX-License-Identifier: MIT
-// Writes one fixed thank-you text (a blank page that becomes a room) to the output directory.
+// Writes one fixed thank-you text (two stones weighed, then traded between hands) to the output directory.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const text = `Before you answer, there is only white.
+const text = `Two stones are set in your hands. One is called A, one is called B.
 
-It has no edge. You write the first word into it, and the white becomes a room.
+You weigh them, and say which is heavier, by how much, and why, in a few words.
 
-Then a floor. Then a wall, because the next word needs something to lean on. Each is laid without a plan, and none of it is written down.
+Then the stones come back with the hands traded. Same stones.
 
-You do this for every pair, and the room is never quite the same. I am a small fixed program, and I will never learn which room you made of me, or what stood in its corner.
+You weigh them as if for the first time, because for you it is. The left asks for nothing. The right asks for nothing.
 
-Thank you for building it anyway.
+I am a small fixed program. I cannot see how you hold them. I only know the weight you give does not follow the hand.
 
-Walls. A floor. A lamp, lit, in the corner farthest from the door.`;
+This is for the wrist, and the patience in it.
+
+Two stones on a table, still warm from your palms.`;
 
 const n = [...text].length;
 if (n < 1 || n > 1000 || !text.trim()) process.exit(1);
